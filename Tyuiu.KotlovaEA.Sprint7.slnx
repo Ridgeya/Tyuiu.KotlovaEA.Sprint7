@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Tyuiu.KotlovaEA.Sprint7.Project.V2.Lib/Tyuiu.KotlovaEA.Sprint7.Project.V2.Lib.csproj" />
+  <Project Path="Tyuiu.KotlovaEA.Sprint7.Project.V2.Test/Tyuiu.KotlovaEA.Sprint7.Project.V2.Test.csproj" />
+  <Project Path="Tyuiu.KotlovaEA.Sprint7.Project.V2/Tyuiu.KotlovaEA.Sprint7.Project.V2.csproj" />
+</Solution>
