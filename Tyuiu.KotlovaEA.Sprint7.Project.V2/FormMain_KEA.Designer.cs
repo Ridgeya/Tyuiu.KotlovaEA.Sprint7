@@ -21,9 +21,9 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             comboBoxStore_KEA = new ComboBox();
             comboBoxSort_KEA = new ComboBox();
             chartStores_KEA = new Chart();
-            ChartArea areaStores_KEA = new ChartArea();
-            Series seriesStores_KEA = new Series();
-            Title titleEmpty_KEA = new Title();
+            chartArea1 = new ChartArea();
+            series1 = new Series();
+            title1 = new Title();
             ((System.ComponentModel.ISupportInitialize)chartStores_KEA).BeginInit();
             tableLayoutPanelCommands_KEA = new TableLayoutPanel();
             menuStripMain_KEA = new MenuStrip();
@@ -59,6 +59,7 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             columnSupplierAddress_KEA = new DataGridViewTextBoxColumn();
             columnSupplierPhone_KEA = new DataGridViewTextBoxColumn();
             labelChartTitle_KEA = new Label();
+
             tableLayoutPanelCommands_KEA.SuspendLayout();
             menuStripMain_KEA.SuspendLayout();
             toolStripMain_KEA.SuspendLayout();
@@ -95,28 +96,40 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             comboBoxSort_KEA.TabIndex = 2;
             toolTipMain_KEA.SetToolTip(comboBoxSort_KEA, "Порядок строк");
 
-            // chartStores_KEA
-            areaStores_KEA.Name = "areaStores_KEA";
-            areaStores_KEA.AxisX.IsReversed = true;
-            areaStores_KEA.AxisX.IsMarginVisible = false;
-            areaStores_KEA.AxisX.Minimum = 0.5;
-            areaStores_KEA.AxisX.Interval = 1;
-            areaStores_KEA.AxisX.MajorGrid.Enabled = false;
-            areaStores_KEA.AxisX.ScaleView.SmallScrollSize = 1;
-            areaStores_KEA.AxisX.ScrollBar.ButtonStyle = ScrollBarButtonStyles.SmallScroll;
-            areaStores_KEA.AxisY.Minimum = 0;
-            areaStores_KEA.AxisY.Enabled = AxisEnabled.False;
-            chartStores_KEA.ChartAreas.Add(areaStores_KEA);
-            seriesStores_KEA.Name = "seriesStores_KEA";
-            seriesStores_KEA.ChartArea = "areaStores_KEA";
-            seriesStores_KEA.ChartType = SeriesChartType.Bar;
-            seriesStores_KEA.Color = Color.Teal;
-            seriesStores_KEA.IsXValueIndexed = true;
-            chartStores_KEA.Series.Add(seriesStores_KEA);
-            titleEmpty_KEA.Name = "titleEmpty_KEA";
-            titleEmpty_KEA.Text = "Нет поставок для отображения";
-            titleEmpty_KEA.Visible = false;
-            chartStores_KEA.Titles.Add(titleEmpty_KEA);
+            // chartArea1
+            chartArea1.Name = "areaStores_KEA";
+            chartArea1.AxisX.IsReversed = true;
+            chartArea1.AxisX.IsMarginVisible = false;
+            chartArea1.AxisX.Minimum = 0.5;
+            chartArea1.AxisX.Interval = 1;
+            chartArea1.AxisX.MajorGrid.Enabled = false;
+            chartArea1.AxisX.ScaleView.SmallScrollSize = 1;
+            chartArea1.AxisX.ScrollBar.ButtonStyle = ScrollBarButtonStyles.SmallScroll;
+            chartArea1.AxisX.LabelStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            chartArea1.AxisY.Minimum = 0;
+            chartArea1.AxisY.Enabled = AxisEnabled.False;
+            chartStores_KEA.ChartAreas.Add(chartArea1);
+
+            // series1
+            series1.Name = "seriesStores_KEA";
+            series1.ChartArea = "areaStores_KEA";
+            series1.ChartType = SeriesChartType.Bar;
+            series1.Color = Color.HotPink;
+            series1.IsXValueIndexed = true;
+            series1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            series1.LabelForeColor = Color.Black;
+            series1.SmartLabelStyle.Enabled = true;
+            series1.SmartLabelStyle.AllowOutsidePlotArea = LabelOutsidePlotAreaStyle.Yes;
+            series1.SmartLabelStyle.IsMarkerOverlappingAllowed = false;
+            series1.SmartLabelStyle.CalloutStyle = LabelCalloutStyle.None;
+            chartStores_KEA.Series.Add(series1);
+
+            // title1
+            title1.Name = "titleEmpty_KEA";
+            title1.Text = "Нет поставок для отображения";
+            title1.Visible = false;
+            chartStores_KEA.Titles.Add(title1);
+
             chartStores_KEA.BackColor = Color.White;
             chartStores_KEA.Dock = DockStyle.Fill;
             chartStores_KEA.Location = new Point(0, 32);
@@ -128,7 +141,7 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             // tableLayoutPanelCommands_KEA
             tableLayoutPanelCommands_KEA.AutoSize = true;
             tableLayoutPanelCommands_KEA.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            tableLayoutPanelCommands_KEA.BackColor = Color.AliceBlue;
+            tableLayoutPanelCommands_KEA.BackColor = Color.MistyRose;
             tableLayoutPanelCommands_KEA.ColumnCount = 2;
             tableLayoutPanelCommands_KEA.ColumnStyles.Add(new ColumnStyle());
             tableLayoutPanelCommands_KEA.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -143,7 +156,7 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             tableLayoutPanelCommands_KEA.TabIndex = 3;
 
             // menuStripMain_KEA
-            menuStripMain_KEA.BackColor = Color.AliceBlue;
+            menuStripMain_KEA.BackColor = Color.MistyRose;
             menuStripMain_KEA.Dock = DockStyle.Fill;
             menuStripMain_KEA.ImageScalingSize = new Size(20, 20);
             menuStripMain_KEA.Items.AddRange(new ToolStripItem[] { menuItemFile_KEA });
@@ -182,11 +195,15 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             menuItemExit_KEA.Click += menuItemExit_KEA_Click;
 
             // toolStripMain_KEA
-            toolStripMain_KEA.BackColor = Color.AliceBlue;
+            toolStripMain_KEA.BackColor = Color.MistyRose;
             toolStripMain_KEA.Dock = DockStyle.Fill;
             toolStripMain_KEA.GripStyle = ToolStripGripStyle.Hidden;
             toolStripMain_KEA.ImageScalingSize = new Size(20, 20);
-            toolStripMain_KEA.Items.AddRange(new ToolStripItem[] { toolStripButtonOpen_KEA, toolStripButtonSave_KEA, toolStripButtonAdd_KEA, toolStripButtonEdit_KEA, toolStripButtonReset_KEA, menuItemHelp_KEA });
+            toolStripMain_KEA.Items.AddRange(new ToolStripItem[]
+            {
+                toolStripButtonOpen_KEA, toolStripButtonSave_KEA, toolStripButtonAdd_KEA,
+                toolStripButtonEdit_KEA, toolStripButtonReset_KEA, menuItemHelp_KEA
+            });
             toolStripMain_KEA.Location = new Point(77, 0);
             toolStripMain_KEA.Name = "toolStripMain_KEA";
             toolStripMain_KEA.Padding = new Padding(6, 4, 6, 4);
@@ -279,7 +296,7 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             flowLayoutPanelFilters_KEA.TabIndex = 2;
 
             // labelStatistics_KEA
-            labelStatistics_KEA.BackColor = Color.FromArgb(220, 242, 238);
+            labelStatistics_KEA.BackColor = Color.FromArgb(255, 228, 235);
             labelStatistics_KEA.Dock = DockStyle.Top;
             labelStatistics_KEA.Location = new Point(0, 106);
             labelStatistics_KEA.Name = "labelStatistics_KEA";
@@ -294,18 +311,16 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             splitContainerReport_KEA.Location = new Point(0, 150);
             splitContainerReport_KEA.Name = "splitContainerReport_KEA";
             splitContainerReport_KEA.Orientation = Orientation.Horizontal;
-
-            // splitContainerReport_KEA.Panel1
             splitContainerReport_KEA.Panel1.Controls.Add(dataGridViewDeliveries_KEA);
             splitContainerReport_KEA.Panel1MinSize = 105;
-
-            // splitContainerReport_KEA.Panel2
             splitContainerReport_KEA.Panel2.Controls.Add(chartStores_KEA);
             splitContainerReport_KEA.Panel2.Controls.Add(labelChartTitle_KEA);
             splitContainerReport_KEA.Panel2MinSize = 95;
             splitContainerReport_KEA.Size = new Size(1140, 570);
-            splitContainerReport_KEA.SplitterDistance = 309;
+            splitContainerReport_KEA.SplitterDistance = 250;
             splitContainerReport_KEA.SplitterWidth = 6;
+            splitContainerReport_KEA.IsSplitterFixed = true;
+            splitContainerReport_KEA.FixedPanel = FixedPanel.Panel1;
             splitContainerReport_KEA.TabIndex = 0;
 
             // dataGridViewDeliveries_KEA
@@ -329,7 +344,7 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
             dataGridViewDeliveries_KEA.RowHeadersWidth = 51;
             dataGridViewDeliveries_KEA.RowTemplate.Height = 32;
             dataGridViewDeliveries_KEA.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewDeliveries_KEA.Size = new Size(1140, 309);
+            dataGridViewDeliveries_KEA.Size = new Size(1140, 250);
             dataGridViewDeliveries_KEA.TabIndex = 0;
 
             // columnStore_KEA
@@ -536,6 +551,7 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
         private Label labelStatistics_KEA;
         private SplitContainer splitContainerReport_KEA;
         private DataGridView dataGridViewDeliveries_KEA;
+
         private DataGridViewTextBoxColumn columnStore_KEA;
         private DataGridViewTextBoxColumn columnCost_KEA;
         private DataGridViewTextBoxColumn columnSupplier_KEA;
@@ -550,7 +566,11 @@ namespace Tyuiu.KotlovaEA.Sprint7.Project.V2
         private DataGridViewTextBoxColumn columnSupplierId_KEA;
         private DataGridViewTextBoxColumn columnSupplierAddress_KEA;
         private DataGridViewTextBoxColumn columnSupplierPhone_KEA;
+
         private Chart chartStores_KEA;
         private Label labelChartTitle_KEA;
+        private ChartArea chartArea1;
+        private Series series1;
+        private Title title1;
     }
 }

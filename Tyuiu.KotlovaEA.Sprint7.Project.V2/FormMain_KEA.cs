@@ -1,4 +1,6 @@
 ﻿using System.Text;
+using System.Linq;
+using System.Windows.Forms.DataVisualization.Charting;
 using Tyuiu.KotlovaEA.Sprint7.Project.V2.Lib;
 
 namespace Tyuiu.KotlovaEA.Sprint7.Project.V2;
@@ -15,9 +17,16 @@ public partial class FormMain_KEA : Form
     {
         InitializeComponent();
         dataGridViewDeliveries_KEA.AutoGenerateColumns = false;
-        dataGridViewDeliveries_KEA.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(32, 57, 82);
+
+        // Шапка таблицы — тёмно-розовая, включая выделенную колонку
+        dataGridViewDeliveries_KEA.EnableHeadersVisualStyles = false;
+        dataGridViewDeliveries_KEA.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(180, 40, 90);
         dataGridViewDeliveries_KEA.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-        dataGridViewDeliveries_KEA.DefaultCellStyle.SelectionBackColor = Color.Teal;
+        dataGridViewDeliveries_KEA.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(180, 40, 90);
+        dataGridViewDeliveries_KEA.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+
+        // Выделение строки — ярко-розовое
+        dataGridViewDeliveries_KEA.DefaultCellStyle.SelectionBackColor = Color.HotPink;
         dataGridViewDeliveries_KEA.DefaultCellStyle.SelectionForeColor = Color.White;
 
         foreach (var column in new[] { columnCapital_KEA, columnCost_KEA })
@@ -115,19 +124,31 @@ public partial class FormMain_KEA : Form
 
     private void DrawChart()
     {
-        var points = chartStores_KEA.Series[0].Points;
+        var series = chartStores_KEA.Series[0];
+        var points = series.Points;
         points.Clear();
+
+        series.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        series.LabelForeColor = Color.Black;
+
         foreach (var store in totals)
         {
             int i = points.AddXY(store.Key, store.Value);
             points[i].Label = store.Value.ToString("N2");
+            points[i].Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            points[i].LabelForeColor = Color.Black;
         }
 
-        var axis = chartStores_KEA.ChartAreas[0].AxisX;
+        var area = chartStores_KEA.ChartAreas[0];
+        var axis = area.AxisX;
+
         axis.Maximum = Math.Max(1, points.Count) + 0.5;
+        axis.IsMarginVisible = true;
+
         var view = axis.ScaleView;
         view.Position = 0.5;
         view.Size = points.Count > 9 ? 9 : double.NaN;
+
         chartStores_KEA.Titles[0].Visible = points.Count == 0;
     }
 
@@ -163,7 +184,7 @@ public partial class FormMain_KEA : Form
         {
             using var input = File.OpenText(path);
             SetRows(ds.Read(input), example ? null : path);
-            if (example) Text = "Сеть магазинов — Пример поставок";
+            if (example) Text = "Сеть магазинов";
         }
         catch (Exception ex)
         {
@@ -219,4 +240,9 @@ public partial class FormMain_KEA : Form
             DialogResult.No => true,
             _ => false
         };
+
+    private void chartStores_KEA_Click(object sender, EventArgs e)
+    {
+
+    }
 }
